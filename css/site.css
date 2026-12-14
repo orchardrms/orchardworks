@@ -1,174 +1,70 @@
 :root {
-  --ow-body: #dee2e6;
-  --ow-overlay: rgba(32, 37, 42, 0.75);
+  color-scheme: dark;
+  --background: #101e32;
+  --text: #f4f7fc;
+  --muted: #ccd9e8;
+  --accent: #83cac4;
+  --line: #46627e;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+img { display: block; max-width: 100%; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { line-height: 1.08; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.5rem, 6vw, 5.25rem); }
+h2 { font-size: clamp(2rem, 3.5vw, 3.15rem); }
+em { color: var(--accent); font-style: normal; }
+p { color: var(--muted); }
+.wrap { width: min(100% - 3rem, 1180px); margin-inline: auto; }
+.skip { position: absolute; top: .5rem; left: .5rem; transform: translateY(-150%); padding: .5rem 1rem; background: var(--background); }
+.skip:focus { transform: none; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-row, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.wordmark { display: inline-flex; align-items: center; font-size: 1.6rem; letter-spacing: -.035em; text-decoration: none; }
+.wordmark img { margin-right: .45rem; object-fit: contain; }
+nav { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--accent); }
+.hero { padding-block: clamp(4rem, 9vw, 8rem); background: linear-gradient(100deg, #101e32 5%, #142a46de 57%, #101e3255), url("../assets/orchardworks-background.png") right center / cover no-repeat; }
+.hero-copy { max-width: 48rem; }
+.hero-copy p { max-width: 49ch; margin-top: 1.3rem; font-size: 1.15rem; }
+.button { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.4rem; padding: .65rem 1rem; border: 1px solid var(--accent); border-radius: .5rem; background: #17475b; font-weight: 650; text-decoration: none; }
+.button:hover { background: #245a73; }
+.band { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+.product, .split { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 5vw, 4rem); }
+.product { align-items: center; }
+.product h2 { margin: .35rem 0 .9rem; }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: .79rem; letter-spacing: .13em; text-transform: uppercase; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: .65rem; }
+figcaption { margin-top: .45rem; color: var(--muted); font-size: .8rem; }
+.contact { background: #172d47; }
+.email { display: inline-block; margin-top: .65rem; color: var(--accent); overflow-wrap: anywhere; }
+footer { font-size: .85rem; color: var(--muted); }
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 2rem); }
+  .header-row, .footer-row { flex-wrap: wrap; }
+  .product, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero { background-image: linear-gradient(100deg, #101e32f5, #142a46ad), url("../assets/orchardworks-background.png"); }
 }
 
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  background: #000;
-}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 3.2rem); align-items: center; }
+.hero h1 { font-size: clamp(2.45rem, 5.3vw, 4.65rem); }
+.hero h1 em { display: block; }
+.hero-preview { min-width: 0; padding: .65rem; border: 1px solid #658499; border-radius: .9rem; background: #122a40; box-shadow: 0 1.5rem 3rem #08121b90; }
 
-body {
-  font-family: "Open Sans", sans-serif;
-  color: var(--ow-body);
+.hero-preview figcaption { padding-inline: .3rem; }
+.product-sectors { display: flex; flex-wrap: wrap; gap: .4rem .6rem; margin: .45rem 0 0; padding: 0; list-style: none; }
+.product-sectors a { display: block; text-decoration: none; padding: .22rem .65rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--accent); font-size: .87rem; }
+.exploring-title { margin: 1.6rem 0 .7rem; font-size: 1rem; }
+.exploring-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.exploring-grid article { padding: 1.15rem 1.3rem; border: 1px solid var(--line); border-radius: .55rem; background: #162b43; }
+.exploring-grid h4 { margin: 0 0 .3rem; font-size: 1.15rem; color: var(--accent); }
+@media (max-width: 740px) {
+  .hero .wrap, .exploring-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-#orchardworks-home {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: #000;
-}
-
-.cover-photo,
-.cover-shade {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.cover-photo {
-  z-index: 0;
-  background-image: url("../assets/coming-soon.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.cover-shade {
-  z-index: 1;
-  background: var(--ow-overlay);
-}
-
-.z-3 {
-  z-index: 3;
-}
-
-.brand-mark {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
-}
-
-.brand-copy {
-  font-size: 0.65em;
-}
-
-.lede {
-  font-size: 18px;
-  line-height: 1.6;
-  color: rgba(222, 226, 230, 0.75);
-}
-
-.tech-row {
-  color: rgba(222, 226, 230, 0.35);
-}
-
-.feature-rule {
-  border-color: rgba(255, 255, 255, 0.15);
-  opacity: 1;
-}
-
-.feature-copy {
-  color: rgba(222, 226, 230, 0.85);
-}
-
-.feature-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: #fff;
-}
-
-.feature-icon-shell {
-  background: rgba(0, 123, 255, 0.18);
-  border: 1px solid rgba(0, 123, 255, 0.35);
-}
-
-.feature-icon-rms {
-  background: rgba(25, 135, 84, 0.18);
-  border: 1px solid rgba(25, 135, 84, 0.35);
-}
-
-.feature-icon-social {
-  background: rgba(13, 202, 240, 0.18);
-  border: 1px solid rgba(13, 202, 240, 0.35);
-}
-
-.feature-icon-updates {
-  background: rgba(255, 193, 7, 0.18);
-  border: 1px solid rgba(255, 193, 7, 0.35);
-}
-
-.rms-panel {
-  margin-top: 0;
-}
-
-.rms-title {
-  font-size: 1.2rem;
-  font-weight: 300;
-  line-height: 1.45;
-  color: rgba(222, 226, 230, 0.9);
-}
-
-.rms-lede {
-  max-width: 46rem;
-}
-
-.rms-types li {
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  font-size: 0.85rem;
-}
-
-.rms-subhead {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.rms-assist {
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.rms-promise {
-  padding: 1.25rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 8px;
-}
-
-.rms-promise-lead {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.rms-close {
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.contact-block {
-  text-align: right;
-}
-
-.contact-mail {
-  color: #fff;
-  font-size: 1.05rem;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-.contact-mail:hover,
-.contact-mail:focus {
-  color: #fff;
-  border-bottom-color: #fff;
-}
+.hero-preview img { height: auto; }
+.product-sectors-title { margin: 1.1rem 0 0; font-size: .95rem; }
+.product-sectors a:hover { background: #17475b; }
